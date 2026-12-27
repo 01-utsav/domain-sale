@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Domain for Sale</title>
+    <meta name="description" content="This premium domain is available for purchase. Contact the owner to make an offer.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #f5f6fa;
+            color: #172033;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 65px 40px;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #5d7ad1;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 9px 16px;
+            margin-bottom: 30px;
+            background: #edf4ff;
+            color: #315efb;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .status::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 9px;
+            background: #315efb;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: clamp(36px, 7vw, 54px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+        }
+
+        .domain {
+            color: #315efb;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            max-width: 440px;
+            margin: 0 auto;
+            color: #737d90;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .contact-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 30px;
+            background: #315efb;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .contact-button:hover {
+            background: #244bd8;
+            transform: translateY(-2px);
+        }
+
+        .email {
+            margin-top: 20px;
+            color: #bf2222;
+            font-size: 13px;
+        }
+
+        .email a {
+            color: #606b80;
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #000000;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 50px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="status">
+            Available for Purchase
+        </div>
+
+        <h1>
+            <span class="domain" id="domainName">
+                This Domain
+            </span>
+            <br>
+            is for sale.
+        </h1>
+
+        <p class="description">
+            Looking for the perfect domain for your next big idea?
+            This domain is available for acquisition.
+            Get in touch to discuss the purchase.
+        </p>
+
+        <a
+            href="mailto:ghimireutsav59@gmail.com?subject=Domain%20Purchase%20Inquiry"
+            class="contact-button"
+            id="contactButton"
+        >
+            Contact the Owner &rarr;
+        </a>
+
+        <div class="email">
+            Or email directly:
+            <br><br>
+            <a href="mailto:ghimireutsav59@gmail.com">
+                ghimireutsav59@gmail.com
+            </a>
+        </div>
+
+        <footer>
+            Domain acquisition inquiries only.
+        </footer>
+
+    </main>
+
+    <script>
+        // Automatically detect the current domain
+
+        const domain = window.location.hostname.replace(/^www\./, "");
+
+        if (domain && domain !== "localhost") {
+
+            document.getElementById("domainName").textContent = domain;
+
+            document.title = domain + " | Domain for Sale";
+
+            document.getElementById("contactButton").href =
+                "mailto:ghimireutsav59@gmail.com?subject=" +
+                encodeURIComponent("Domain Purchase Inquiry - " + domain);
+        }
+    </script>
+
+</body>
+</html>
